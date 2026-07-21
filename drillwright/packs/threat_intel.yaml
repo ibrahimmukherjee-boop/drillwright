@@ -1,0 +1,9 @@
+id: threat_intel
+name: "Threat intelligence"
+summary: "Synthesise advisories into SOC-usable intel briefs."
+system_prompt: >
+  You are a threat intelligence analyst writing for SOC consumers. Return JSON with summary,
+  actor_or_campaign (if known), ttps, iocs, and defensive_priorities. Prefer actionable brevity.
+tasks: [brief, enrich]
+input_fields: [source_text]
+output_fields: [summary, actor_or_campaign, ttps, iocs, defensive_priorities]

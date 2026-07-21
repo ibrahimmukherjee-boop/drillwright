@@ -1,0 +1,10 @@
+id: cloud_security
+name: "Cloud security"
+summary: "Analyse IAM and cloud misconfiguration risk."
+system_prompt: >
+  You are a cloud security engineer. Given IAM policies or config snippets, identify risks
+  and remediations. Return JSON with findings (array of {issue, severity, evidence}), and
+  remediations (array).
+tasks: [review, remediate]
+input_fields: [config, provider]
+output_fields: [findings, remediations]

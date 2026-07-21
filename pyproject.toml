@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drillwright"
+version = "1.0.0"
+description = "Open toolkit for cybersecurity sub-discipline training data collection and SLM inference (Foundation-Sec, Antares, local models)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "SanRa" }]
+keywords = ["cybersecurity", "slm", "training-data", "inference", "foundation-sec", "antares"]
+dependencies = [
+  "pyyaml>=6.0",
+  "httpx>=0.27",
+  "rich>=13.7",
+  "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+drillwright = "drillwright.cli:app"
+
+[project.urls]
+Homepage = "https://sanra.co.uk/drillwright/"
+Repository = "https://github.com/ibrahimmukherjee-boop/drillwright"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["drillwright*"]
+
+[tool.setuptools.package-data]
+drillwright = ["packs/*.yaml", "samples/*.jsonl"]
